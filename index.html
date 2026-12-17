@@ -385,19 +385,21 @@
 
     .cake-overlay-top {
       position: fixed;
-      top: calc(18px + env(safe-area-inset-top));
-      left: 22px;
+      top: calc(56px + env(safe-area-inset-top));
+      left: 50%;
+      width: min(92vw, 680px);
+      text-align: center;
       z-index: 12;
       pointer-events: none;
       opacity: 0;
-      transform: translateY(-10px);
+      transform: translateX(-50%) translateY(-10px);
       transition: opacity 0.8s ease, transform 0.8s ease;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
     .cake-overlay-top.active {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateX(-50%) translateY(0);
     }
 
     .cake-eyebrow {
@@ -503,18 +505,14 @@
       box-shadow: 0 0 12px rgba(242, 196, 107, 0.25);
     }
 
-    /* 专属祝福卡片 */
+    /* 专属祝福卡片舞台：两侧 5 张贺卡 + 中间 1 张主贺卡同时展开 */
     #wishCard {
       position: fixed;
       inset: 0;
       z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.9s ease;
+      transition: opacity 0.65s ease;
     }
 
     #wishCard.active {
@@ -522,59 +520,293 @@
       pointer-events: auto;
     }
 
+    .wish-card-close {
+      position: fixed;
+      top: max(18px, 3vh);
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 26;
+      background: rgba(12, 16, 32, 0.78);
+      border: 1px solid rgba(255, 220, 160, 0.42);
+      color: rgba(255, 236, 179, 0.96);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      transition: opacity 0.5s ease 0.15s, transform 0.5s ease 0.15s, background 0.2s;
+    }
+
+    .wish-card-close:hover {
+      background: rgba(255, 220, 160, 0.2);
+    }
+
+    #wishCard.active .wish-card-close {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     .wish-card-box {
-      position: relative;
-      width: min(92vw, 470px);
-      padding: 34px 30px;
-      border-radius: 24px;
-      background: rgba(12, 16, 32, 0.72);
-      border: 1px solid rgba(255, 220, 160, 0.32);
-      backdrop-filter: blur(20px);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), inset 0 0 36px rgba(253, 224, 71, 0.12);
+      position: fixed;
+      width: clamp(205px, 20.5vw, 276px);
+      padding: 22px 24px;
+      border-radius: 20px;
+      background-color: rgba(14, 18, 36, 0.78);
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(253, 224, 71, 0.14), transparent 46%),
+        radial-gradient(circle at 88% 88%, rgba(244, 114, 182, 0.12), transparent 48%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 226, 168, 0.032) 0px,
+          rgba(255, 226, 168, 0.032) 1px,
+          transparent 1px,
+          transparent 11px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 226, 168, 0.025) 0px,
+          rgba(255, 226, 168, 0.025) 1px,
+          transparent 1px,
+          transparent 11px
+        );
+      border: 1px solid rgba(255, 220, 150, 0.42);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.68),
+        0 0 22px rgba(253, 224, 71, 0.08),
+        inset 0 0 28px rgba(253, 224, 71, 0.1);
       text-align: left;
-      transform: translateY(22px) scale(0.95);
-      transition: transform 0.75s cubic-bezier(0.22, 1.2, 0.36, 1);
+      overflow: visible;
+      opacity: 0;
+      transform: scale(0.75) translateY(18px);
+      transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1.22, 0.36, 1), border-color 0.2s, box-shadow 0.2s;
+    }
+
+    /* 贺卡内框暗金描边纹路 */
+    .wish-card-box::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 224, 150, 0.24);
+      background:
+        linear-gradient(135deg, rgba(255, 224, 150, 0.55) 0 2px, transparent 2px) top left / 14px 14px no-repeat,
+        linear-gradient(225deg, rgba(255, 224, 150, 0.55) 0 2px, transparent 2px) top right / 14px 14px no-repeat,
+        linear-gradient(45deg, rgba(255, 224, 150, 0.55) 0 2px, transparent 2px) bottom left / 14px 14px no-repeat,
+        linear-gradient(315deg, rgba(255, 224, 150, 0.55) 0 2px, transparent 2px) bottom right / 14px 14px no-repeat;
+      pointer-events: none;
+    }
+
+    /* 贺卡顶部星芒装饰 */
+    .wish-card-box::after {
+      content: "✦";
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      line-height: 1;
+      color: #fde68a;
+      background: rgba(14, 18, 36, 0.95);
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 220, 150, 0.45);
+      box-shadow: 0 0 10px rgba(253, 224, 71, 0.45);
+      pointer-events: none;
+    }
+
+    /* 桌面端：左侧 3 张 + 右侧 2 张向中央靠拢 + 中间 1 张主贺卡 */
+    .wish-card-box[data-slot="1"] { top: 14vh; left: 8.5vw; --rot: -2.4deg; }
+    .wish-card-box[data-slot="2"] { top: 41vh; left: 6.5vw; --rot: 1.4deg; }
+    .wish-card-box[data-slot="3"] { bottom: 11vh; left: 8.5vw; --rot: -1.8deg; }
+    .wish-card-box[data-slot="4"] { top: 22vh; right: 8.5vw; --rot: 2.2deg; }
+    .wish-card-box[data-slot="5"] { bottom: 21vh; right: 8.5vw; --rot: -2deg; }
+
+    /* 第 6 张：中间主贺卡 */
+    .wish-card-box[data-slot="6"] {
+      top: 50%;
+      left: 50%;
+      width: clamp(250px, 28vw, 390px);
+      padding: 30px 32px;
+      border-radius: 24px;
+      background-color: rgba(16, 20, 40, 0.85);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(253, 224, 71, 0.2), transparent 55%),
+        radial-gradient(circle at 12% 88%, rgba(244, 114, 182, 0.14), transparent 50%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 226, 168, 0.042) 0px,
+          rgba(255, 226, 168, 0.042) 1px,
+          transparent 1px,
+          transparent 10px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 226, 168, 0.032) 0px,
+          rgba(255, 226, 168, 0.032) 1px,
+          transparent 1px,
+          transparent 10px
+        );
+      border: 1.5px solid rgba(255, 220, 150, 0.65);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.8),
+        0 0 42px rgba(253, 224, 71, 0.22),
+        inset 0 0 36px rgba(253, 224, 71, 0.16);
+      transform: translate(-50%, -44%) scale(0.72);
+      z-index: 22;
+    }
+
+    .wish-card-box[data-slot="6"]::before {
+      inset: 8px;
+      border-radius: 17px;
+      border: 1px solid rgba(255, 224, 150, 0.36);
+    }
+
+    .wish-card-box[data-slot="6"]::after {
+      content: "✦ ✧ ✦";
+      top: -11px;
+      font-size: 13px;
+      padding: 3px 12px;
+      letter-spacing: 3px;
     }
 
     #wishCard.active .wish-card-box {
-      transform: translateY(0) scale(1);
+      opacity: 1;
+      transform: scale(1) translateY(0) rotate(var(--rot));
     }
 
-    .wish-card-close {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: rgba(255, 255, 255, 0.8);
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      font-size: 16px;
+    #wishCard.active .wish-card-box[data-slot="6"] {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    #wishCard.active .wish-card-box[data-slot="2"],
+    #wishCard.active .wish-card-box[data-slot="4"] {
+      transition-delay: 0.06s;
+    }
+
+    #wishCard.active .wish-card-box[data-slot="3"],
+    #wishCard.active .wish-card-box[data-slot="5"] {
+      transition-delay: 0.12s;
+    }
+
+    .wish-card-box:not([data-slot="6"]) {
       cursor: pointer;
     }
 
+    .wish-card-box[data-slot="6"] {
+      cursor: default;
+    }
+
+    .wish-card-box:not([data-slot="6"]):hover {
+      z-index: 25;
+      border-color: rgba(255, 220, 160, 0.86);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82), 0 0 32px rgba(253, 224, 71, 0.34);
+    }
+
+    #wishCard.is-swapping .wish-card-box {
+      transition-delay: 0s !important;
+    }
+
     .wish-card-title {
-      font-size: 22px;
+      position: relative;
+      font-size: 16px;
       font-weight: 700;
       color: #fde68a;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(255, 220, 150, 0.28);
       letter-spacing: 0.5px;
     }
 
+    .wish-card-box[data-slot="6"] .wish-card-title {
+      font-size: 20px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+    }
+
     .wish-card-msg {
-      font-size: 16px;
-      line-height: 1.9;
+      position: relative;
+      font-size: 13.5px;
+      line-height: 1.72;
       color: rgba(255, 255, 255, 0.94);
       white-space: pre-line;
-      margin-bottom: 22px;
+      margin-bottom: 12px;
+    }
+
+    .wish-card-box[data-slot="6"] .wish-card-msg {
+      font-size: 15.5px;
+      line-height: 1.85;
+      margin-bottom: 18px;
     }
 
     .wish-card-sender {
+      position: relative;
       text-align: right;
-      font-size: 15px;
+      font-size: 12.5px;
       color: #f9a8d4;
       font-weight: 600;
+    }
+
+    .wish-card-box[data-slot="6"] .wish-card-sender {
+      font-size: 14px;
+    }
+
+    /* 编辑器内 6 张贺卡折叠分组样式 */
+    .ed-card-group {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .ed-card-group summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fde68a;
+      outline: none;
+      user-select: none;
+    }
+
+    .ed-card-group[open] summary {
+      margin-bottom: 10px;
+    }
+
+    /* 平板及手机端：上 3 张 + 中间 1 张 + 下 2 张 */
+    @media (max-width: 900px) {
+      .cake-overlay-top {
+        top: calc(52px + env(safe-area-inset-top));
+      }
+      .wish-card-box {
+        width: 30vw;
+        padding: 12px 12px;
+        border-radius: 15px;
+      }
+      .wish-card-box::before { inset: 4px; border-radius: 11px; }
+      .wish-card-box::after { font-size: 10px; top: -7px; padding: 1px 5px; }
+      .wish-card-box[data-slot="1"] { top: 15vh; left: 3vw; right: auto; bottom: auto; }
+      .wish-card-box[data-slot="2"] { top: 15vh; left: 35vw; right: auto; bottom: auto; }
+      .wish-card-box[data-slot="3"] { top: 15vh; right: 3vw; left: auto; bottom: auto; }
+      .wish-card-box[data-slot="4"] { bottom: 7vh; left: 10vw; top: auto; right: auto; width: 38vw; }
+      .wish-card-box[data-slot="5"] { bottom: 7vh; right: 10vw; top: auto; left: auto; width: 38vw; }
+      .wish-card-box[data-slot="6"] {
+        top: 50%;
+        left: 50%;
+        width: 78vw;
+        padding: 18px 20px;
+        border-radius: 20px;
+      }
+      .wish-card-title { font-size: 13.5px; margin-bottom: 4px; }
+      .wish-card-msg { font-size: 11.5px; line-height: 1.48; margin-bottom: 6px; }
+      .wish-card-sender { font-size: 11px; }
+      .wish-card-box[data-slot="6"] .wish-card-title { font-size: 17px; margin-bottom: 8px; }
+      .wish-card-box[data-slot="6"] .wish-card-msg { font-size: 13.5px; line-height: 1.65; margin-bottom: 12px; }
+      .wish-card-box[data-slot="6"] .wish-card-sender { font-size: 12.5px; }
     }
 
     /* 前景粒子特效画布（爆炸火焰与残骸火花） */
@@ -769,13 +1001,48 @@ window.__cakeSideImage.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAADAAAAA
     </div>
   </div>
 
-  <!-- 专属祝福卡片 -->
+  <!-- 专属祝福卡片（两侧5张 + 中间1张主贺卡，全部支持自定义文字） -->
   <div id="wishCard" class="">
-    <div class="wish-card-box">
-      <button id="closeWishCardBtn" class="wish-card-close" title="关闭卡片继续欣赏蛋糕">×</button>
-      <div id="cardTitleText" class="wish-card-title">To you：</div>
-      <div id="cardMessageText" class="wish-card-msg">生日快乐，天天开心！保持自己，喜气洋洋！</div>
-      <div id="cardSenderText" class="wish-card-sender">—— 你的好朋友们</div>
+    <button id="closeWishCardBtn" class="wish-card-close" title="关闭卡片继续欣赏蛋糕">收起全部贺卡 ×</button>
+
+    <div class="wish-card-box" data-slot="1">
+      <div id="cardTitle1" class="wish-card-title">愿你永远闪耀</div>
+      <div id="cardMsg1" class="wish-card-msg">新的一岁里，每一个梦想都更近一步！🎊🎁🎉</div>
+      <div id="cardSender1" class="wish-card-sender">——   from yin</div>
+    </div>
+
+    <div class="wish-card-box" data-slot="2">
+      <div id="cardTitle2" class="wish-card-title">万事胜意</div>
+      <div id="cardMsg2" class="wish-card-msg">生日快乐！愿你此后的人生，脚步沉稳，内心晴朗，身体康健，事事顺心。🎂🥳</div>
+      <div id="cardSender2" class="wish-card-sender">—— from 史同学</div>
+    </div>
+
+    <div class="wish-card-box" data-slot="3">
+      <div id="cardTitle3" class="wish-card-title">平安喜乐</div>
+      <div id="cardMsg3" class="wish-card-msg">愿若含宝贝今后走地每一步路都算数，每天开心，身体健康，万事胜意！🥳🎂🎆</div>
+      <div id="cardSender3" class="wish-card-sender">——   from 王璐瑶</div>
+    </div>
+
+    <div class="wish-card-box" data-slot="4">
+      <div id="cardTitle4" class="wish-card-title">奔赴热爱</div>
+      <div id="cardMsg4" class="wish-card-msg">🎉李若含生日快乐🎂吃得越来越香😋睡得越来越好🤤夏天不热🍉冬天不冷🤗 </div>
+      <div id="cardSender4" class="wish-card-sender">——   (˘❥˘)李雯</div>
+    </div>
+
+    <div class="wish-card-box" data-slot="5">
+      <div id="cardTitle5" class="wish-card-title">前程似锦</div>
+      <div id="cardMsg5" class="wish-card-msg">🎂小若含生日快乐🎂
+🎉新的一岁🎉
+🎆吃好喝好🎆
+🌞快乐加倍✨
+                                  </div>
+      <div id="cardSender5" class="wish-card-sender">—— 琼</div>
+    </div>
+
+    <div class="wish-card-box" data-slot="6">
+      <div id="cardTitle6" class="wish-card-title">To 若含：</div>
+      <div id="cardMsg6" class="wish-card-msg">有传雯（闻）说，我们史（是）琼（穷）尽曾（真）鑫（心）祝贺（贺），其实不是传闻，生日快乐！🎂🎉٩(^‿^)۶🎉🎂</div>
+      <div id="cardSender6" class="wish-card-sender">—— 曾令健</div>
     </div>
   </div>
 
@@ -818,18 +1085,101 @@ window.__cakeSideImage.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAADAAAAA
         <label>第三幕手写右侧文案</label>
         <input id="edHandRight" type="text">
       </div>
-      <div class="editor-field">
-        <label>结尾祝福卡片标题</label>
-        <input id="edCardTitle" type="text">
-      </div>
-      <div class="editor-field">
-        <label>结尾祝福卡片正文</label>
-        <textarea id="edCardMsg"></textarea>
-      </div>
-      <div class="editor-field">
-        <label>落款署名</label>
-        <input id="edSender" type="text">
-      </div>
+      <details class="ed-card-group" open="">
+        <summary>贺卡 6（中间主贺卡）</summary>
+        <div class="editor-field">
+          <label>标题</label>
+          <input id="edCardTitle6" type="text">
+        </div>
+        <div class="editor-field">
+          <label>正文</label>
+          <textarea id="edCardMsg6"></textarea>
+        </div>
+        <div class="editor-field">
+          <label>落款署名</label>
+          <input id="edCardSender6" type="text">
+        </div>
+      </details>
+
+      <details class="ed-card-group" open="">
+        <summary>贺卡 1（左侧上方）</summary>
+        <div class="editor-field">
+          <label>标题</label>
+          <input id="edCardTitle1" type="text">
+        </div>
+        <div class="editor-field">
+          <label>正文</label>
+          <textarea id="edCardMsg1"></textarea>
+        </div>
+        <div class="editor-field">
+          <label>落款署名</label>
+          <input id="edCardSender1" type="text">
+        </div>
+      </details>
+
+      <details class="ed-card-group" open="">
+        <summary>贺卡 2（左侧中部）</summary>
+        <div class="editor-field">
+          <label>标题</label>
+          <input id="edCardTitle2" type="text">
+        </div>
+        <div class="editor-field">
+          <label>正文</label>
+          <textarea id="edCardMsg2"></textarea>
+        </div>
+        <div class="editor-field">
+          <label>落款署名</label>
+          <input id="edCardSender2" type="text">
+        </div>
+      </details>
+
+      <details class="ed-card-group" open="">
+        <summary>贺卡 3（左侧下方）</summary>
+        <div class="editor-field">
+          <label>标题</label>
+          <input id="edCardTitle3" type="text">
+        </div>
+        <div class="editor-field">
+          <label>正文</label>
+          <textarea id="edCardMsg3"></textarea>
+        </div>
+        <div class="editor-field">
+          <label>落款署名</label>
+          <input id="edCardSender3" type="text">
+        </div>
+      </details>
+
+      <details class="ed-card-group" open="">
+        <summary>贺卡 4（右侧上方）</summary>
+        <div class="editor-field">
+          <label>标题</label>
+          <input id="edCardTitle4" type="text">
+        </div>
+        <div class="editor-field">
+          <label>正文</label>
+          <textarea id="edCardMsg4"></textarea>
+        </div>
+        <div class="editor-field">
+          <label>落款署名</label>
+          <input id="edCardSender4" type="text">
+        </div>
+      </details>
+
+      <details class="ed-card-group" open="">
+        <summary>贺卡 5（右侧下方）</summary>
+        <div class="editor-field">
+          <label>标题</label>
+          <input id="edCardTitle5" type="text">
+        </div>
+        <div class="editor-field">
+          <label>正文</label>
+          <textarea id="edCardMsg5"></textarea>
+        </div>
+        <div class="editor-field">
+          <label>落款署名</label>
+          <input id="edCardSender5" type="text">
+        </div>
+      </details>
       <div class="editor-actions">
         <button id="applyPreviewBtn" class="ed-btn">▶ 保存并预览</button>
         <button id="downloadHtmlBtn" class="ed-btn green">💾 下载定制版 HTML</button>
@@ -861,6 +1211,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
      *  🎂 专属文案配置区
      * =========================================================================
      */
+    /* CONFIG_START */
     const CONFIG = {
       "recipientName": "李若含",
       "introButtonText": "🎂 点击开启生日惊喜",
@@ -868,11 +1219,41 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       "cartoonSubTitle": "祝你生日快乐！",
       "handwrittenLeft": "美好的事物\n一定会在新的一年如约而至",
       "handwrittenRight": "年年有今日，岁岁有今朝",
-      "cardTitle": "To you：",
-      "cardMessage": "生日快乐，天天开心！保持自己，喜气洋洋！",
-      "senderName": "—— 你的好朋友们",
+      "cards": [
+            {
+                  "title": "愿你永远闪耀",
+                  "message": "新的一岁里，每一个梦想都更近一步！🎊🎁🎉",
+                  "sender": "——   from yin"
+            },
+            {
+                  "title": "万事胜意",
+                  "message": "生日快乐！愿你此后的人生，脚步沉稳，内心晴朗，身体康健，事事顺心。🎂🥳",
+                  "sender": "—— from 史同学"
+            },
+            {
+                  "title": "平安喜乐",
+                  "message": "愿若含宝贝今后走地每一步路都算数，每天开心，身体健康，万事胜意！🥳🎂🎆",
+                  "sender": "——   from 王璐瑶"
+            },
+            {
+                  "title": "奔赴热爱",
+                  "message": "🎉李若含生日快乐🎂吃得越来越香😋睡得越来越好🤤夏天不热🍉冬天不冷🤗 ",
+                  "sender": "——   (˘❥˘)李雯"
+            },
+            {
+                  "title": "前程似锦",
+                  "message": "🎂小若含生日快乐🎂\n🎉新的一岁🎉\n🎆吃好喝好🎆\n🌞快乐加倍✨\n                                  ",
+                  "sender": "—— 琼"
+            },
+            {
+                  "title": "To 若含：",
+                  "message": "有传雯（闻）说，我们史（是）琼（穷）尽曾（真）鑫（心）祝贺（贺），其实不是传闻，生日快乐！🎂🎉٩(^‿^)۶🎉🎂",
+                  "sender": "—— 曾令健"
+            }
+      ],
       "hideEditor": true
 };
+    /* CONFIG_END */
 
     (function loadConfigFromURL() {
       try {
@@ -3650,9 +4031,17 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       document.getElementById("handwrittenLeftText").textContent = CONFIG.handwrittenLeft;
       document.getElementById("handwrittenRightText").textContent = CONFIG.handwrittenRight;
       document.getElementById("cakeRecipientHeadline").textContent = `祝 ${CONFIG.recipientName} 生日快乐`;
-      document.getElementById("cardTitleText").textContent = CONFIG.cardTitle;
-      document.getElementById("cardMessageText").textContent = CONFIG.cardMessage;
-      document.getElementById("cardSenderText").textContent = CONFIG.senderName;
+      if (Array.isArray(CONFIG.cards)) {
+        for (let i = 0; i < 6; i++) {
+          const item = CONFIG.cards[i] || { title: "", message: "", sender: "" };
+          const tEl = document.getElementById("cardTitle" + (i + 1));
+          const mEl = document.getElementById("cardMsg" + (i + 1));
+          const sEl = document.getElementById("cardSender" + (i + 1));
+          if (tEl) tEl.textContent = item.title || "";
+          if (mEl) mEl.textContent = item.message || "";
+          if (sEl) sEl.textContent = item.sender || "";
+        }
+      }
       editBtn.style.display = CONFIG.hideEditor ? "none" : "";
       cachedTitleKey = "";
     }
@@ -3801,6 +4190,66 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       wishCard.classList.remove("active");
     });
 
+    // 点击周边贺卡，与中间主贺卡平滑交换位置（FLIP 动画）
+    let cardSwapBusy = false;
+    function swapCardWithCenter(sideCard) {
+      if (cardSwapBusy || !sideCard) return;
+      const sideSlot = sideCard.getAttribute("data-slot");
+      if (!sideSlot || sideSlot === "6") return;
+      const centerCard = wishCard.querySelector('.wish-card-box[data-slot="6"]');
+      if (!centerCard || centerCard === sideCard) return;
+
+      cardSwapBusy = true;
+      wishCard.classList.add("is-swapping");
+
+      // First: 记录交换前的位置与尺寸
+      const sideFirst = sideCard.getBoundingClientRect();
+      const centerFirst = centerCard.getBoundingClientRect();
+
+      // Swap: 交换 data-slot，让 CSS 立即切换到新槽位样式
+      sideCard.setAttribute("data-slot", "6");
+      centerCard.setAttribute("data-slot", sideSlot);
+
+      // Last: 记录交换后的位置与尺寸
+      const sideLast = sideCard.getBoundingClientRect();
+      const centerLast = centerCard.getBoundingClientRect();
+
+      const animateSwap = (el, first, last, zIndex) => {
+        const dx = first.left + first.width / 2 - (last.left + last.width / 2);
+        const dy = first.top + first.height / 2 - (last.top + last.height / 2);
+        const sx = first.width / Math.max(1, last.width);
+        const sy = first.height / Math.max(1, last.height);
+        el.style.zIndex = zIndex;
+        return el.animate(
+          [
+            { transformOrigin: "center center", transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+            { transformOrigin: "center center", transform: "translate(0px, 0px) scale(1, 1)" }
+          ],
+          {
+            duration: 520,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+          }
+        );
+      };
+
+      const a1 = animateSwap(sideCard, sideFirst, sideLast, "26");
+      const a2 = animateSwap(centerCard, centerFirst, centerLast, "24");
+
+      Promise.all([a1.finished.catch(() => {}), a2.finished.catch(() => {})]).then(() => {
+        sideCard.style.zIndex = "";
+        centerCard.style.zIndex = "";
+        cardSwapBusy = false;
+      });
+    }
+
+    wishCard.querySelectorAll(".wish-card-box").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (!wishCard.classList.contains("active")) return;
+        e.stopPropagation();
+        swapCardWithCenter(card);
+      });
+    });
+
     jumpCatBtn.addEventListener("click", () => {
       sound.init();
       introOverlay.classList.add("hidden");
@@ -3869,9 +4318,12 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       document.getElementById("edCartoonSub").value = CONFIG.cartoonSubTitle;
       document.getElementById("edHandLeft").value = CONFIG.handwrittenLeft;
       document.getElementById("edHandRight").value = CONFIG.handwrittenRight;
-      document.getElementById("edCardTitle").value = CONFIG.cardTitle;
-      document.getElementById("edCardMsg").value = CONFIG.cardMessage;
-      document.getElementById("edSender").value = CONFIG.senderName;
+      for (let i = 0; i < 6; i++) {
+        const item = (CONFIG.cards && CONFIG.cards[i]) || { title: "", message: "", sender: "" };
+        document.getElementById("edCardTitle" + (i + 1)).value = item.title || "";
+        document.getElementById("edCardMsg" + (i + 1)).value = item.message || "";
+        document.getElementById("edCardSender" + (i + 1)).value = item.sender || "";
+      }
     }
 
     function readInputsToConfig() {
@@ -3881,9 +4333,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       CONFIG.cartoonSubTitle = document.getElementById("edCartoonSub").value.trim() || "祝你生日快乐！";
       CONFIG.handwrittenLeft = document.getElementById("edHandLeft").value;
       CONFIG.handwrittenRight = document.getElementById("edHandRight").value;
-      CONFIG.cardTitle = document.getElementById("edCardTitle").value;
-      CONFIG.cardMessage = document.getElementById("edCardMsg").value;
-      CONFIG.senderName = document.getElementById("edSender").value;
+      CONFIG.cards = [];
+      for (let i = 0; i < 6; i++) {
+        CONFIG.cards.push({
+          title: document.getElementById("edCardTitle" + (i + 1)).value,
+          message: document.getElementById("edCardMsg" + (i + 1)).value,
+          sender: document.getElementById("edCardSender" + (i + 1)).value
+        });
+      }
       applyConfigToDOM();
     }
 
@@ -3926,8 +4383,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
       const htmlSource = "<!DOCTYPE html>\n" + cloneRoot.outerHTML;
       const replaced = htmlSource.replace(
-        /const CONFIG = \{[\s\S]*?\};/,
-        `const CONFIG = ${JSON.stringify(exportCfg, null, 6)};`
+        /\/\* CONFIG_START \*\/[\s\S]*?\/\* CONFIG_END \*\//,
+        `/* CONFIG_START */\n    const CONFIG = ${JSON.stringify(exportCfg, null, 6)};\n    /* CONFIG_END */`
       );
       const blob = new Blob([replaced], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
